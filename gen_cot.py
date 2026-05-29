@@ -25,9 +25,9 @@ import argparse
 import os
 import time
 
-from grace.config import COT_CONFIG, DATASET_PATHS
-from grace.cot import generate
-from grace.utils import format_time, setup_logger
+from cotmfn.config import COT_CONFIG, DATASET_PATHS
+from cotmfn.cot import generate
+from cotmfn.utils import format_time, setup_logger
 
 logger = setup_logger(__name__, log_file=None)
 
@@ -42,7 +42,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--dataset", default=os.environ.get("COTMFN_DATASET", "FHM"),
         choices=list(DATASET_PATHS.keys()),
-        help="Preset dataset name used to resolve default paths from grace/config.py.",
+        help="Preset dataset name used to resolve default paths from cotmfn/config.py.",
     )
     p.add_argument("--data-dir", default=None,
                    help="Directory containing the dataset JSON files (overrides preset).")
@@ -75,8 +75,8 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
 
-    # Propagate CLI overrides into the runtime config used by grace.cot
-    import grace.cot as _cot_mod
+    # Propagate CLI overrides into the runtime config used by cotmfn.cot
+    import cotmfn.cot as _cot_mod
     _cot_mod.COT_CONFIG = dict(_cot_mod.COT_CONFIG)
     _cot_mod.COT_CONFIG["local_model"] = args.local_model
 

@@ -20,12 +20,12 @@ from transformers import (
     get_cosine_schedule_with_warmup,
 )
 
-from grace.config import (
+from cotmfn.config import (
     CLIP_MODEL, DATASET_PATHS, LANGUAGE_MODEL, NUM_LABELS, TRAIN_CONFIG,
 )
-from grace.dataset import Collator, MemeDataset
-from grace.model import CoTMFN
-from grace.utils import format_time, load_json, save_json, set_seed, setup_logger
+from cotmfn.dataset import Collator, MemeDataset
+from cotmfn.model import CoTMFN
+from cotmfn.utils import format_time, load_json, save_json, set_seed, setup_logger
 
 # ── resolve paths ────────────────────────────────────────────────────────
 CFG = TRAIN_CONFIG.copy()

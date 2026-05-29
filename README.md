@@ -15,7 +15,7 @@ Multimodal harmful meme detection is a critical task in online content moderatio
 
 ```
 └── code/
-    ├── grace/            # core library
+    ├── cotmfn/           # core library
     │   ├── config.py     # hyperparameters & dataset paths
     │   ├── model.py      # CoTMFN model
     │   ├── modules.py    # sub-modules (Intra-modal Alignment, Co-Attention, Dynamic Gated Fusion)
@@ -72,5 +72,5 @@ python code/train.py
 ```
 This stage uses frozen encoders and a compact fusion layer, enabling real-time inference latency comparable to standard CLIP baselines while avoiding the computational overhead of online MLLM generation.
 
-All hyperparameters are in `code/grace/config.py`.
+All hyperparameters are in `code/cotmfn/config.py`.
 
